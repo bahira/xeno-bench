@@ -35,6 +35,18 @@ web point cloud T2    : 577 KiB of 768 KiB BF16, decode at parity with reuse
 - Ratios and `memcmp` are machine-independent; GB/s are not.
 - Every benchmark asserts bit-exactness before printing a ratio.
 
+## Verified here (Windows, Python 3.10.4, numpy 2.2.6, Node 24.13.0)
+
+- `bench_py.py` runs (with `PYTHONPATH` pointing at the xenocodec repo for
+  `xeno_py`): gaussian `XENO 66.17% | zlib-9 79.46% | lzma 71.76%`, uniform
+  random `100.05%`, every roundtrip bit-exact. The `proof.png` row is skipped
+  when `data/proof.png` is absent (it used to raise `FileNotFoundError`).
+- `bench_js.mjs` is **blocked**: it imports `./xeno_decode.js`, which is not in
+  this repository (`ERR_MODULE_NOT_FOUND`).
+- `bench_video.py` is **blocked**: it loads a sibling `player.py` (not in this
+  repo; the one in xeno-video imports `xeno_video.dll`, which is not shipped)
+  and needs a video file.
+
 ## License
 
 MIT.

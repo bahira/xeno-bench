@@ -25,6 +25,8 @@ def uniform(n):  # worst case: every exponent present
 
 def real_bytes(n):  # arbitrary binary stream reinterpreted as uint16, not weights
     p = os.path.join(os.path.dirname(__file__), "..", "..", "data", "proof.png")
+    if not os.path.exists(p):
+        return None
     raw = np.frombuffer(open(p, "rb").read(), dtype=np.uint8)
     reps = (n * 2 + raw.size - 1) // raw.size
     return np.frombuffer(np.tile(raw, reps)[: n * 2].tobytes(), dtype=np.uint16)
@@ -56,6 +58,10 @@ ok = True
 ok &= row("gaussian weights", gaussian(N))
 ok &= row("shaped weights", shaped(N))
 ok &= row("uniform random BF16", uniform(N))
-ok &= row("proof.png bytes", real_bytes(N))
+rb = real_bytes(N)
+if rb is None:
+    print(f"{'proof.png bytes':<22} skipped: data/proof.png not found")
+else:
+    ok &= row("proof.png bytes", rb)
 print("\nall roundtrips bit-exact" if ok else "\nROUNDTRIP FAILURE")
 sys.exit(0 if ok else 1)

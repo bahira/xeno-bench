@@ -41,19 +41,13 @@ web point cloud T2    : 577 KiB of 768 KiB BF16, decode at parity with reuse
   `xeno_py`): gaussian `XENO 66.17% | zlib-9 79.46% | lzma 71.76%`, uniform
   random `100.05%`, every roundtrip bit-exact. The `proof.png` row is skipped
   when `data/proof.png` is absent (it used to raise `FileNotFoundError`).
-- `bench_js.mjs` and `bench_video.py` are **not self-contained**, but they run
-  once their dependencies are supplied (all of them exist elsewhere in the
-  project):
-  - `bench_js.mjs` with `xeno_decode.js` and `web/points.{bf16,xv7}`:
-    `T2 577 KiB (75.1% of BF16)`, `T1/T2 exact`, `T0 cos 1.00000 maxErr 1.15e-4`,
-    `T2 vs raw convert 0.69x`.
-  - `bench_video.py` with a sibling `player.py` and a built `xeno_video.dll`
-    (from xeno-video): `90 tr | 9.17% | types {0: 5, 4: 85} | EXACT` on
-    screen.mp4.
-
-  Without those files the scripts fail at import (`ERR_MODULE_NOT_FOUND` /
-  `ModuleNotFoundError`), which is a packaging gap in this repo, not a machine
-  limit.
+- `bench_js.mjs` now runs directly from this repo (`xeno_decode.js` and
+  `web/points.{bf16,xv7}` are vendored from the main project):
+  `T2 577 KiB (75.1% of BF16)`, `T1/T2 exact`, `T0 cos 1.00000 maxErr 1.15e-4`,
+  `T2 vs raw convert 0.64x`.
+- `bench_video.py` is **not self-contained**: it needs a sibling `player.py`
+  and a built `xeno_video.dll` (both from xeno-video). With them:
+  `90 tr | 9.17% | types {0: 5, 4: 85} | EXACT` on screen.mp4.
 
 ## License
 

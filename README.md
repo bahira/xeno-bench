@@ -45,9 +45,12 @@ web point cloud T2    : 577 KiB of 768 KiB BF16, decode at parity with reuse
   `web/points.{bf16,xv7}` are vendored from the main project):
   `T2 577 KiB (75.1% of BF16)`, `T1/T2 exact`, `T0 cos 1.00000 maxErr 1.15e-4`,
   `T2 vs raw convert 0.64x`.
-- `bench_video.py` is **not self-contained**: it needs a sibling `player.py`
-  and a built `xeno_video.dll` (both from xeno-video). With them:
-  `90 tr | 9.17% | types {0: 5, 4: 85} | EXACT` on screen.mp4.
+- `bench_video.py` is now self-contained: `player.py` and `data/screen.mp4`
+  are vendored here, and `xeno_video.dll` is built from xeno-video with
+  `gcc -O3 -mavx2 -mbmi2 -mfma -shared ../xeno-video/video/xeno_video.c -I
+  ../xeno/tests -o xeno_video.dll -lm` (the DLL itself is a build artifact,
+  git-ignored). Measured on screen.mp4:
+  `640x480 90 tr | 9.17% | enc 28.4 ms | dec 20.0 ms | types {0: 5, 4: 85} | EXACT`.
 
 ## License
 
